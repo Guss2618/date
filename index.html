@@ -38,6 +38,7 @@
   </style>
 </head>
 <body class="min-h-screen flex flex-col items-center justify-center bg-bg text-muted font-sans p-6">
+  <script src="config.js"></script>
   <main class="text-center max-w-[420px] w-full flex-1 flex flex-col items-center justify-center">
     <p class="font-sans text-sm text-accent/80 mb-2">Responde com sinceridade 💪🧐</p>
     <h1 class="font-serif text-2xl sm:text-3xl font-semibold leading-snug mb-3 text-muted">
@@ -269,7 +270,8 @@
       thanksOverlay.classList.remove('hidden');
     });
     function enviarResposta(payload) {
-      fetch('/api/resposta', {
+      var base = (window.API_BASE || '').replace(/\/$/, '');
+      fetch(base + '/api/resposta', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
