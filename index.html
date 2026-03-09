@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="imagens/favicon.png" type="image/png">
+  <title>Um convite especial</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Outfit:wght@300;500&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['Cormorant Garamond', 'serif'],
+            sans: ['Outfit', 'sans-serif'],
+          },
+          colors: {
+            bg: '#1a0f14',
+            muted: '#f5e6ec',
+            accent: '#e8a0b5',
+            yes: '#7eb89a',
+            'yes-dark': '#0f1f18',
+            no: '#b87e8a',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% 0%, rgba(232, 160, 181, 0.12) 0%, transparent 50%),
+        radial-gradient(ellipse 60% 40% at 80% 80%, rgba(126, 184, 154, 0.08) 0%, transparent 40%);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center bg-bg text-muted font-sans p-6">
+  <main class="text-center max-w-[420px] w-full flex-1 flex flex-col items-center justify-center">
+    <p class="font-sans text-sm text-accent/80 mb-2">Responde com sinceridade 💪🧐</p>
+    <h1 class="font-serif text-2xl sm:text-3xl font-semibold leading-snug mb-3 text-muted">
+      Quer ir a um encontro comigo?
+    </h1>
+    <p class="font-sans text-sm text-muted/80 mb-8"></p>
+    <div class="flex gap-4 justify-center flex-wrap">
+      <button type="button" class="btn-yes font-sans text-lg font-medium py-3.5 px-8 rounded-full cursor-pointer transition-all duration-200 min-w-[120px] border-none hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(126,184,154,0.35)] active:translate-y-0 bg-yes text-yes-dark">
+        Bora!
+      </button>
+      <button type="button" class="btn-no font-sans text-lg font-medium py-3.5 px-8 rounded-full cursor-pointer transition-all duration-200 min-w-[120px] bg-transparent text-accent border-2 border-no hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(184,126,138,0.25)] active:translate-y-0">
+        Nem a pau
+      </button>
+    </div>
+  </main>
+  <p class="text-[10px] text-muted/50 mt-auto pb-2">segunda tentativa</p>
+
+  <div id="places-overlay" class="confirm-overlay hidden fixed inset-0 z-30 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm overflow-y-auto">
+    <div class="text-center max-w-[420px] w-full bg-bg rounded-2xl p-8 border border-yes/30 shadow-2xl my-auto relative z-10">
+      <p class="font-serif text-xl font-semibold text-muted mb-1">Que ótimo! 🎉</p>
+      <p class="font-sans text-base font-medium text-muted mb-1">Onde a gente vai?</p>
+      <p class="font-sans text-sm text-accent mb-4">Escolha um ou mais — clique para marcar e desmarcar</p>
+      <p id="places-count" class="font-sans text-xs text-muted/70 mb-3">Nenhum selecionado</p>
+      <div id="places-grid" class="grid grid-cols-3 gap-3">
+        <button type="button" onclick="window.togglePlace(this)" class="place-option relative flex flex-col rounded-xl overflow-hidden border-2 border-yes/40 bg-yes/10 hover:bg-yes/25 hover:border-yes/60 transition-all cursor-pointer text-muted font-sans text-xs font-medium p-0" data-place="Cinema">
+          <img src="imagens/cinema.png" alt="Cinema" class="w-full aspect-square object-cover pointer-events-none">
+          <span class="place-check hidden absolute top-1.5 right-1.5 w-5 h-5 rounded-full bg-yes flex items-center justify-center text-yes-dark text-[10px] font-bold">✓</span>
+          <span class="py-2">Cinema</span>
+        </button>
+        <button type="button" onclick="window.togglePlace(this)" class="place-option relative flex flex-col rounded-xl overflow-hidden border-2 border-yes/40 bg-yes/10 hover:bg-yes/25 hover:border-yes/60 transition-all cursor-pointer text-muted font-sans text-xs font-medium p-0" data-place="Shopping">
+          <img src="imagens/shopping.png" alt="Shopping" class="w-full aspect-square object-cover pointer-events-none">
+          <span class="place-check hidden absolute top-1.5 right-1.5 w-5 h-5 rounded-full bg-yes flex items-center justify-center text-yes-dark text-[10px] font-bold">✓</span>
+          <span class="py-2">Shopping</span>
+        </button>
+        <button type="button" onclick="window.togglePlace(this)" class="place-option relative flex flex-col rounded-xl overflow-hidden border-2 border-yes/40 bg-yes/10 hover:bg-yes/25 hover:border-yes/60 transition-all cursor-pointer text-muted font-sans text-xs font-medium p-0" data-place="Parque">
+          <img src="imagens/parque.png" alt="Parque" class="w-full aspect-square object-cover pointer-events-none">
+          <span class="place-check hidden absolute top-1.5 right-1.5 w-5 h-5 rounded-full bg-yes flex items-center justify-center text-yes-dark text-[10px] font-bold">✓</span>
+          <span class="py-2">Parque</span>
+        </button>
+        <button type="button" onclick="window.togglePlace(this)" class="place-option relative flex flex-col rounded-xl overflow-hidden border-2 border-yes/40 bg-yes/10 hover:bg-yes/25 hover:border-yes/60 transition-all cursor-pointer text-muted font-sans text-xs font-medium p-0" data-place="Vôlei">
+          <img src="imagens/volei.png" alt="Vôlei" class="w-full aspect-square object-cover pointer-events-none">
+          <span class="place-check hidden absolute top-1.5 right-1.5 w-5 h-5 rounded-full bg-yes flex items-center justify-center text-yes-dark text-[10px] font-bold">✓</span>
+          <span class="py-2">Vôlei</span>
+        </button>
+        <button type="button" onclick="window.togglePlace(this)" class="place-option relative flex flex-col rounded-xl overflow-hidden border-2 border-yes/40 bg-yes/10 hover:bg-yes/25 hover:border-yes/60 transition-all cursor-pointer text-muted font-sans text-xs font-medium p-0" data-place="Role">
+          <img src="imagens/role.png" alt="Role" class="w-full aspect-square object-cover pointer-events-none">
+          <span class="place-check hidden absolute top-1.5 right-1.5 w-5 h-5 rounded-full bg-yes flex items-center justify-center text-yes-dark text-[10px] font-bold">✓</span>
+          <span class="py-2">Ideias</span>
+        </button>
+        <button type="button" onclick="window.togglePlace(this)" class="place-option relative flex flex-col rounded-xl overflow-hidden border-2 border-yes/40 bg-yes/10 hover:bg-yes/25 hover:border-yes/60 transition-all cursor-pointer text-muted font-sans text-xs font-medium p-0" data-place="Missa">
+          <img src="imagens/missa.png" alt="Missa" class="w-full aspect-square object-cover pointer-events-none">
+          <span class="place-check hidden absolute top-1.5 right-1.5 w-5 h-5 rounded-full bg-yes flex items-center justify-center text-yes-dark text-[10px] font-bold">✓</span>
+          <span class="py-2">Missa</span>
+        </button>
+      </div>
+      <button type="button" id="places-done" class="mt-6 w-full font-sans text-base font-medium py-3.5 px-6 rounded-full cursor-pointer transition-all bg-yes text-yes-dark border-none hover:opacity-90">Pronto</button>
+    </div>
+  </div>
+
+  <div id="role-idea-overlay" class="confirm-overlay hidden fixed inset-0 z-40 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+    <div class="text-center max-w-[400px] w-full bg-bg rounded-2xl p-8 border border-yes/30 shadow-2xl">
+      <p class="font-serif text-xl font-semibold text-muted mb-1">Role — ideia do encontro</p>
+      <p class="font-sans text-sm text-muted/80 mb-4">Escreve uma ideia complementar pro nosso role:</p>
+      <textarea id="role-idea-input" rows="4" placeholder="Ex: tomar sorvete e tals..." class="w-full font-sans text-sm text-muted bg-bg border-2 border-yes/40 rounded-xl p-4 resize-none focus:outline-none focus:border-yes/70 placeholder:text-muted/50 mb-4"></textarea>
+      <div class="flex gap-3">
+        <button type="button" id="role-idea-back" class="flex-1 font-sans text-base font-medium py-3.5 px-6 rounded-full cursor-pointer transition-all bg-transparent text-muted border-2 border-no hover:bg-no/20">Voltar</button>
+        <button type="button" id="role-idea-done" class="flex-1 font-sans text-base font-medium py-3.5 px-6 rounded-full cursor-pointer transition-all bg-yes text-yes-dark border-none hover:opacity-90">Enviar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="surprise-overlay" class="confirm-overlay hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+    <div class="text-center max-w-[380px] w-full bg-bg rounded-2xl p-8 border border-yes/30 shadow-2xl">
+      <p class="font-serif text-xl font-semibold text-muted mb-6">Eu levo uma surpresa?</p>
+      <div class="flex gap-3 justify-center flex-wrap">
+        <button type="button" id="surprise-yes" class="w-44 font-sans text-base font-medium py-3.5 px-6 rounded-full cursor-pointer transition-all bg-yes text-yes-dark border-none hover:opacity-90">Sim</button>
+        <button type="button" id="surprise-no" class="w-44 font-sans text-base font-medium py-3.5 px-6 rounded-full cursor-pointer transition-all bg-transparent text-muted border-2 border-no hover:bg-no/20">Não</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="thanks-overlay" class="confirm-overlay hidden fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+    <div class="text-center max-w-[380px] w-full bg-bg rounded-2xl p-10 border border-yes/30 shadow-2xl">
+      <p class="font-serif text-3xl font-semibold text-muted mb-3">Obrigado! s2</p>
+      <p class="font-sans text-muted/90 mb-8">Até lá! Vamos combinar os detalhes.</p>
+      <button type="button" id="thanks-close" class="w-full font-sans text-base font-medium py-3.5 px-6 rounded-full cursor-pointer transition-all bg-yes text-yes-dark border-none hover:opacity-90">Fechar</button>
+    </div>
+  </div>
+
+  <div id="confirm1" class="confirm-overlay hidden fixed inset-0 z-10 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+    <div class="text-center max-w-[380px] w-full bg-bg rounded-2xl p-8 border border-no/30 shadow-2xl">
+      <p class="font-serif text-xl font-semibold text-muted mb-2">Eita, tem certeza mesmo?</p>
+      <p class="font-sans text-sm text-muted/80 mb-6">Não é não não, né?</p>
+      <div class="flex gap-3 justify-center flex-wrap">
+        <button type="button" id="confirm1-yes" class="w-44 font-sans text-base font-medium py-3 px-4 rounded-full cursor-pointer transition-all border-2 border-no bg-no/20 text-muted hover:bg-no/30">Sim, tenho certeza</button>
+        <button type="button" id="confirm1-no" class="w-44 font-sans text-base font-medium py-3 px-4 rounded-full cursor-pointer transition-all bg-yes text-yes-dark border-none hover:opacity-90">Não tenho certeza</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="confirm2" class="confirm-overlay hidden fixed inset-0 z-20 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+    <div class="text-center max-w-[380px] w-full bg-bg rounded-2xl p-8 border border-no/30 shadow-2xl">
+      <p class="font-serif text-xl font-semibold text-muted mb-2">Tem certeza? 😨😢😭</p>
+      <p class="font-sans text-sm text-muted/80 mb-6">Confirma que confirma que é não? 🤔💭🤔</p>
+      <div class="flex gap-3 justify-center flex-wrap">
+        <button type="button" id="confirm2-yes" disabled class="w-44 font-sans text-base font-medium py-3 px-4 rounded-full transition-all border-2 border-no bg-no/20 text-muted opacity-60 cursor-not-allowed disabled:opacity-60 disabled:cursor-not-allowed">Confirmo (<span id="confirm2-countdown">5</span>s)</button>
+        <button type="button" id="confirm2-no" class="w-44 font-sans text-base font-medium py-3 px-4 rounded-full cursor-pointer transition-all bg-yes text-yes-dark border-none hover:opacity-90">Na verdade não</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="refused-overlay" class="confirm-overlay hidden fixed inset-0 z-30 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+    <div class="text-center max-w-[380px] w-full bg-bg rounded-2xl p-10 border border-no/30 shadow-2xl">
+      <p class="font-serif text-2xl font-semibold text-muted mb-3">Triste...</p>
+      <p class="font-sans text-muted/90 mb-8">Se mudar de ideia, é só chamar!</p>
+      <button type="button" id="refused-close" class="w-full font-sans text-base font-medium py-3.5 px-6 rounded-full cursor-pointer transition-all bg-yes text-yes-dark border-none hover:opacity-90">Fechar</button>
+    </div>
+  </div>
+
+  <script>
+    var logAcoes = [];
+    function registrar(acao, valor) {
+      logAcoes.push({ acao: acao, valor: valor || null, data: new Date().toISOString() });
+    }
+    var placesOverlay = document.getElementById('places-overlay');
+    var selectedPlaces = [];
+    var placesCountEl = document.getElementById('places-count');
+    var placesDoneBtn = document.getElementById('places-done');
+
+    function updatePlacesUI() {
+      var n = selectedPlaces.length;
+      if (n === 0) {
+        placesCountEl.textContent = 'Nenhum selecionado';
+        placesDoneBtn.textContent = 'Pronto';
+      } else if (n === 1) {
+        placesCountEl.textContent = '1 lugar selecionado';
+        placesDoneBtn.textContent = 'Pronto (1 selecionado)';
+      } else {
+        placesCountEl.textContent = n + ' lugares selecionados';
+        placesDoneBtn.textContent = 'Pronto (' + n + ' selecionados)';
+      }
+    }
+
+    document.querySelector('.btn-yes').addEventListener('click', function() {
+      if (logAcoes.length === 0) registrar('primeiro_botao', 'Bora!');
+      registrar('abriu_lugares', null);
+      selectedPlaces = [];
+      placesOverlay.querySelectorAll('.place-option').forEach(function(b) {
+        b.classList.remove('ring-2', 'ring-yes', 'ring-offset-2', 'ring-offset-bg');
+        var ch = b.querySelector('.place-check');
+        if (ch) ch.classList.add('hidden');
+      });
+      updatePlacesUI();
+      placesOverlay.classList.remove('hidden');
+    });
+    window.togglePlace = function(btn) {
+      var name = (btn.getAttribute('data-place') || '').trim();
+      if (!name) return;
+      var idx = selectedPlaces.indexOf(name);
+      var check = btn.querySelector('.place-check');
+      if (idx === -1) {
+        selectedPlaces.push(name);
+        registrar('lugar_selecionado', name);
+        btn.classList.add('ring-2', 'ring-yes', 'ring-offset-2', 'ring-offset-bg');
+        if (check) check.classList.remove('hidden');
+      } else {
+        selectedPlaces.splice(idx, 1);
+        registrar('lugar_deselecionado', name);
+        btn.classList.remove('ring-2', 'ring-yes', 'ring-offset-2', 'ring-offset-bg');
+        if (check) check.classList.add('hidden');
+      }
+      updatePlacesUI();
+    };
+    var roleIdeaOverlay = document.getElementById('role-idea-overlay');
+    var roleIdeaInput = document.getElementById('role-idea-input');
+    var surpriseOverlay = document.getElementById('surprise-overlay');
+    var pendingRoleIdea = '';
+    function showSurpriseThenFinish() {
+      surpriseOverlay.classList.remove('hidden');
+    }
+    function buildFinalMsg(surpriseAnswer) {
+      var msg = selectedPlaces.length === 1
+        ? 'Boa escolha! ' + selectedPlaces[0]
+        : 'Boa escolha! ' + selectedPlaces.join(', ');
+      if (pendingRoleIdea) msg += ' — ' + pendingRoleIdea;
+      msg += ' — vamos combinar os detalhes! 📅';
+      if (surpriseAnswer !== undefined) msg += '\n\nEu levo uma surpresa? ' + surpriseAnswer;
+      return msg;
+    }
+    document.getElementById('places-done').addEventListener('click', function() {
+      if (selectedPlaces.length === 0) return;
+      registrar('pronto_lugares', selectedPlaces.length + ' lugar(es)');
+      placesOverlay.classList.add('hidden');
+      if (selectedPlaces.indexOf('Role') !== -1) {
+        pendingRoleIdea = '';
+        roleIdeaInput.value = '';
+        registrar('abriu_ideia_role', null);
+        roleIdeaOverlay.classList.remove('hidden');
+      } else {
+        pendingRoleIdea = '';
+        registrar('abriu_surpresa', null);
+        showSurpriseThenFinish();
+      }
+    });
+    document.getElementById('role-idea-back').addEventListener('click', function() {
+      registrar('role_ideia_voltar', null);
+      roleIdeaOverlay.classList.add('hidden');
+      placesOverlay.classList.remove('hidden');
+    });
+    document.getElementById('role-idea-done').addEventListener('click', function() {
+      pendingRoleIdea = roleIdeaInput.value.trim();
+      registrar('role_ideia_enviar', pendingRoleIdea || '(vazio)');
+      roleIdeaOverlay.classList.add('hidden');
+      registrar('abriu_surpresa', null);
+      showSurpriseThenFinish();
+    });
+    var thanksOverlay = document.getElementById('thanks-overlay');
+    var lastSurpriseAnswer = null;
+    document.getElementById('surprise-yes').addEventListener('click', function() {
+      lastSurpriseAnswer = 'Sim';
+      registrar('surpresa_escolha', 'Sim');
+      surpriseOverlay.classList.add('hidden');
+      thanksOverlay.classList.remove('hidden');
+    });
+    document.getElementById('surprise-no').addEventListener('click', function() {
+      lastSurpriseAnswer = 'Não';
+      registrar('surpresa_escolha', 'Não');
+      surpriseOverlay.classList.add('hidden');
+      thanksOverlay.classList.remove('hidden');
+    });
+    function enviarResposta(payload) {
+      fetch('/api/resposta', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      }).catch(function() {});
+    }
+    document.getElementById('thanks-close').addEventListener('click', function() {
+      registrar('fechou_obrigado', null);
+      thanksOverlay.classList.add('hidden');
+      enviarResposta({
+        resultado: 'aceito',
+        lugares: selectedPlaces.slice(),
+        ideiaRole: pendingRoleIdea || null,
+        surpresa: lastSurpriseAnswer || null,
+        acoes: logAcoes.slice(),
+        data: new Date().toISOString()
+      });
+    });
+
+    var overlay1 = document.getElementById('confirm1');
+    var overlay2 = document.getElementById('confirm2');
+    var btnNo = document.querySelector('.btn-no');
+
+    btnNo.addEventListener('click', function() {
+      if (logAcoes.length === 0) registrar('primeiro_botao', 'Nem a pau');
+      registrar('abriu_confirm_nao', null);
+      overlay1.classList.remove('hidden');
+    });
+
+    document.getElementById('confirm1-no').addEventListener('click', function() {
+      registrar('confirm1_voltar', null);
+      overlay1.classList.add('hidden');
+    });
+
+    var countdownTimer = null;
+    var countdownSeconds = 5;
+    var btnConfirm2Yes = document.getElementById('confirm2-yes');
+    var countdownEl = document.getElementById('confirm2-countdown');
+
+    function startCountdown() {
+      countdownSeconds = 5;
+      btnConfirm2Yes.disabled = true;
+      btnConfirm2Yes.classList.add('opacity-60', 'cursor-not-allowed');
+      btnConfirm2Yes.classList.remove('hover:bg-no/30');
+      btnConfirm2Yes.innerHTML = 'Confirmo (<span id="confirm2-countdown">5</span>s)';
+      countdownEl = document.getElementById('confirm2-countdown');
+      countdownTimer = setInterval(function() {
+        countdownSeconds--;
+        countdownEl.textContent = countdownSeconds;
+        if (countdownSeconds <= 0) {
+          clearInterval(countdownTimer);
+          countdownTimer = null;
+          btnConfirm2Yes.disabled = false;
+          btnConfirm2Yes.classList.remove('opacity-60', 'cursor-not-allowed');
+          btnConfirm2Yes.classList.add('hover:bg-no/30');
+          btnConfirm2Yes.innerHTML = 'Confirmo';
+        }
+      }, 1000);
+    }
+
+    function stopCountdown() {
+      if (countdownTimer) {
+        clearInterval(countdownTimer);
+        countdownTimer = null;
+      }
+      countdownSeconds = 5;
+      btnConfirm2Yes.disabled = false;
+      btnConfirm2Yes.classList.remove('opacity-60', 'cursor-not-allowed');
+      btnConfirm2Yes.classList.add('hover:bg-no/30');
+      btnConfirm2Yes.innerHTML = 'Confirmo (<span id="confirm2-countdown">5</span>s)';
+      var el = document.getElementById('confirm2-countdown');
+      if (el) el.textContent = '5';
+    }
+
+    document.getElementById('confirm1-yes').addEventListener('click', function() {
+      registrar('confirm1_sim_prosseguiu', null);
+      overlay1.classList.add('hidden');
+      overlay2.classList.remove('hidden');
+      startCountdown();
+    });
+
+    document.getElementById('confirm2-no').addEventListener('click', function() {
+      registrar('confirm2_voltar', null);
+      overlay2.classList.add('hidden');
+      stopCountdown();
+    });
+
+    var refusedOverlay = document.getElementById('refused-overlay');
+    document.getElementById('confirm2-yes').addEventListener('click', function() {
+      if (btnConfirm2Yes.disabled) return;
+      registrar('confirm2_confirmou_nao', null);
+      if (countdownTimer) clearInterval(countdownTimer);
+      overlay2.classList.add('hidden');
+      stopCountdown();
+      if (refusedOverlay) refusedOverlay.classList.remove('hidden');
+    });
+    document.getElementById('refused-close').addEventListener('click', function() {
+      registrar('fechou_recusado', null);
+      if (refusedOverlay) refusedOverlay.classList.add('hidden');
+      enviarResposta({ resultado: 'recusado', acoes: logAcoes.slice(), data: new Date().toISOString() });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Respostas — Encontro</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = { theme: { extend: { fontFamily: { sans: ['Outfit', 'sans-serif'] }, colors: { bg: '#1a0f14', muted: '#f5e6ec', yes: '#7eb89a' } } } };
+  </script>
+</head>
+<body class="min-h-screen bg-bg text-muted font-sans p-6">
+  <div class="max-w-4xl mx-auto">
+    <h1 class="text-2xl font-semibold mb-6">Respostas do convite</h1>
+    <div id="lista" class="space-y-4"></div>
+    <p id="vazio" class="text-muted/70 hidden">Nenhuma resposta ainda.</p>
+    <p id="erro" class="text-red-400 hidden"></p>
+  </div>
+  <script>
+    function formatarData(iso) {
+      if (!iso) return '—';
+      try {
+        var d = new Date(iso);
+        return d.toLocaleString('pt-BR');
+      } catch (e) { return iso; }
+    }
+    function el(tag, cls, text) {
+      var e = document.createElement(tag);
+      if (cls) e.className = cls;
+      if (text) e.textContent = text;
+      return e;
+    }
+    var labelsAcoes = {
+      primeiro_botao: 'Primeiro botão',
+      abriu_lugares: 'Abriu tela de lugares',
+      abriu_confirm_nao: 'Abriu confirmação "não quero"',
+      confirm1_voltar: 'Voltou na 1ª confirmação',
+      confirm1_sim_prosseguiu: 'Confirmou "sim" e foi pra 2ª tela',
+      confirm2_voltar: 'Voltou na 2ª confirmação ("Na verdade não")',
+      confirm2_confirmou_nao: 'Confirmou que não quer (última tela)',
+      lugar_selecionado: 'Selecionou lugar',
+      lugar_deselecionado: 'Desmarcou lugar',
+      pronto_lugares: 'Clicou Pronto nos lugares',
+      abriu_ideia_role: 'Abriu tela da ideia do role',
+      role_ideia_voltar: 'Voltou na tela da ideia',
+      role_ideia_enviar: 'Enviou ideia do role',
+      abriu_surpresa: 'Abriu pergunta da surpresa',
+      surpresa_escolha: 'Respondeu surpresa',
+      fechou_obrigado: 'Fechou tela de agradecimento (aceitou)',
+      fechou_recusado: 'Fechou tela de recusa'
+    };
+    function textoAcao(a) {
+      var label = labelsAcoes[a.acao] || a.acao;
+      if (a.valor) label += ': ' + a.valor;
+      return label;
+    }
+    fetch('/api/respostas')
+      .then(function(r) { return r.json(); })
+      .then(function(list) {
+        var lista = document.getElementById('lista');
+        var vazio = document.getElementById('vazio');
+        if (!list || list.length === 0) {
+          vazio.classList.remove('hidden');
+          return;
+        }
+        list.forEach(function(r, i) {
+          var card = el('div', 'rounded-xl border border-yes/30 bg-bg/80 p-5 space-y-3');
+          card.appendChild(el('p', 'text-sm font-medium text-yes', 'Resposta #' + (r.id || i + 1) + ' — ' + formatarData(r.data)));
+          if (r.resultado === 'recusado') {
+            card.appendChild(el('p', 'text-muted/90', 'Resposta: Recusou o convite'));
+          } else {
+            card.appendChild(el('p', 'text-muted/90', 'Lugares: ' + (r.lugares && r.lugares.length ? r.lugares.join(', ') : '—')));
+            if (r.ideiaRole) card.appendChild(el('p', 'text-muted/90', 'Ideia do role: ' + r.ideiaRole));
+            if (r.surpresa) card.appendChild(el('p', 'text-muted/90', 'Levo surpresa? ' + r.surpresa));
+          }
+          if (r.acoes && r.acoes.length > 0) {
+            var titAcoes = el('p', 'text-sm font-medium text-yes mt-3', 'O que a pessoa fez (ordem):');
+            card.appendChild(titAcoes);
+            var primeiro = r.acoes[0];
+            if (primeiro.acao === 'primeiro_botao') {
+              card.appendChild(el('p', 'text-muted/90 text-sm', 'Primeiro clique: ' + (primeiro.valor || '—')));
+            }
+            var ul = document.createElement('ul');
+            ul.className = 'text-muted/80 text-sm list-decimal list-inside space-y-1';
+            r.acoes.forEach(function(a, j) {
+              var li = document.createElement('li');
+              li.textContent = textoAcao(a);
+              ul.appendChild(li);
+            });
+            card.appendChild(ul);
+          }
+          lista.appendChild(card);
+        });
+      })
+      .catch(function(err) {
+        document.getElementById('erro').classList.remove('hidden');
+        document.getElementById('erro').textContent = 'Erro ao carregar: ' + err.message;
+      });
+  </script>
+</body>
+</html>
